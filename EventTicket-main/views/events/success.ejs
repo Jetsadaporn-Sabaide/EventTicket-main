@@ -1,0 +1,65 @@
+<% layout('layout') -%>
+<div class="card center">
+  <div style="font-size:4rem;margin-bottom:12px;">🎉</div>
+  <h2 style="color:#28a745;margin-bottom:8px;">✅ ชำระเงินสำเร็จ!</h2>
+  <p class="muted" style="margin-bottom:24px;">คุณได้รับตั๋วเรียบร้อยแล้ว</p>
+  
+  <div class="ticket-card" style="margin:12px 0 20px">
+    <img class="thumb" src="<%= event.coverImage || 'https://placehold.co/160x160?text=Event' %>" alt="cover"/>
+    <div class="meta">
+      <div class="title"><a href="/events/<%= event._id %>"><%= event.title %></a></div>
+      <div class="muted"><%= new Date(event.startAt).toLocaleString() %> @ <%= event.venue %></div>
+      <div class="muted">Order ID: <%= order._id %></div>
+    </div>
+    <div class="price">฿<%= order.amount %></div>
+  </div>
+
+  <div style="background:#e7f5ff;border:2px solid #339af0;border-radius:12px;padding:20px;margin:24px 0;max-width:500px;margin-left:auto;margin-right:auto;text-align:left;">
+    <h3 style="margin:0 0 12px 0;color:#1971c2;font-size:1.1rem;">📱 ขั้นตอนต่อไป:</h3>
+    <ul style="margin:0;padding-left:20px;color:#1971c2;line-height:1.8;">
+      <li>ไปที่ <strong>"My Tickets"</strong> เพื่อดูตั๋วและ QR Code</li>
+      <li>เก็บ QR Code ไว้สำหรับ<strong>เข้างานอีเวนต์</strong></li>
+      <li>เจ้าหน้าที่จะ<strong>สแกน QR Code</strong> เพื่อยืนยันตั๋วของคุณ</li>
+    </ul>
+  </div>
+  
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px;">
+    <a class="btn" href="/profile/tickets" style="background:#28a745;font-size:1.1rem;padding:12px 24px;">
+      🎫 ดูตั๋วของฉัน
+    </a>
+    <a class="btn btn-outline" href="/events">
+      กลับไปหน้าอีเวนต์
+    </a>
+  </div>
+</div>
+
+<style>
+.ticket-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+}
+.ticket-card .thumb {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.ticket-card .meta {
+  flex: 1;
+}
+.ticket-card .meta .title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.ticket-card .price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+</style>
